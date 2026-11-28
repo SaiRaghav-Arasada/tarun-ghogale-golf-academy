@@ -1,0 +1,26 @@
+[
+  {
+    "id": "foundations", "name": "Golf Foundations", "badge": "Beginner",
+    "levels": ["beginner"], "format": "Start playing", "icon": "flag",
+    "description": "Get comfortable with the club, from your first grip to a balanced finish.",
+    "introduction": "Start at the practice tee. Learn how to set up to the ball and make solid contact before taking those skills to the green.",
+    "topics": ["Grip, posture and alignment", "Making contact with an iron", "Distance and direction on the putting green"],
+    "photoAlt": "An iron lined up behind a golf ball on short grass"
+  },
+  {
+    "id": "private", "name": "Private Coaching", "badge": "All levels",
+    "levels": ["beginner", "improver"], "format": "One-to-one lessons", "icon": "clock",
+    "description": "Build a lesson around your game, with time to focus on the shots that matter.",
+    "introduction": "Bring a shot you want to understand. Use individual coaching time to identify the cause of a miss and practise a change you can repeat.",
+    "topics": ["Swing and ball-flight assessment", "Targeted long-game or short-game practice", "A drill to take to your next practice session"],
+    "photoAlt": "Two golfers assessing a putt on the green"
+  },
+  {
+    "id": "group", "name": "Small Group Lessons", "badge": "Small groups",
+    "levels": ["beginner"], "format": "2–3 players", "icon": "users",
+    "description": "Share the range with friends and practise the fundamentals together.",
+    "introduction": "Learn with a partner or a small group of friends. Take turns hitting shots, watching the ball flight, and trying the next adjustment.",
+    "topics": ["Setting up for a full swing", "Chipping and putting together", "Range and course etiquette"],
+    "photoAlt": "An instructor working with a golfer on the practice range"
+  }
+]

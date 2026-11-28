@@ -1,0 +1,23 @@
+{
+  "name": "tarun-ghogale-golf-academy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server/start.mjs",
+    "dev": "node --watch-path=client --watch-path=server --watch-path=scripts --watch-path=database scripts/dev.mjs",
+    "test": "node --test",
+    "enquiries": "node scripts/enquiries.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.18.20"
+  }
+}
