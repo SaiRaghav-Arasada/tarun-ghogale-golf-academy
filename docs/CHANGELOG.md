@@ -2,6 +2,8 @@
 
 ## Current workspace release
 
+- Added reusable production-readiness, web app QA and ADK agent development skills. The skills describe code review, regression checks, and natural-language enquiry testing with fictional data. This documentation release does not change the application or production deployment.
+
 - Documented the Cloud Run deployment procedure in a reusable repository skill with generic project and account placeholders. No production configuration or rollout was changed by this documentation update.
 
 - Moved the persistent phone navigation and its Caddie launcher to the left side.

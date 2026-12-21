@@ -8,6 +8,9 @@ Start with the functional specification for visitor and staff workflows. Use the
 | [Technical specification](TECHNICAL-SPECIFICATION.md) | Architecture, source layout, HTTP contracts, persistence, and email delivery |
 | [Operations and QA](OPERATIONS-AND-QA.md) | Local setup, configuration, Google Cloud rollout, smoke checks, and troubleshooting |
 | [Cloud Run deployment skill](../.agents/skills/gcp-cloud-run-deploy/SKILL.md) | Reusable, redacted step-by-step provisioning, staged deployment, verification, and rollback |
+| [Production readiness skill](../.agents/skills/production-readiness/SKILL.md) | Code cleanup, dependency and security review, reliability, and release evidence |
+| [Web app QA skill](../.agents/skills/webapp-qa/SKILL.md) | Responsive, accessible, functional, and installable web app verification |
+| [ADK agent development skill](../.agents/skills/adk-agent-development/SKILL.md) | Natural-language enquiry extraction, multilingual chat, model fixtures, and live model checks |
 | [Staff and booking specification](STAFF-AND-BOOKING.md) | Discussion booking, verified account applications, assignments, and permissions |
 | [Change log](CHANGELOG.md) | What changed and which environments have been verified |
 | [Photo sources](PHOTO-SOURCES.md) | Image provenance and placements |
