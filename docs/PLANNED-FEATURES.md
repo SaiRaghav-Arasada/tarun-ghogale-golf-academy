@@ -1,0 +1,7 @@
+# Planned work
+
+Deploy the tested left-side mobile navigation and Caddie launcher to the public Cloud Run service and verify the live layout.
+
+The enquiry time picker, direct Google Calendar integration, staff dashboard and staff approval flow are implemented in the workspace. See the [staff and booking specification](STAFF-AND-BOOKING.md) for the current flows and acceptance criteria and the [change log](CHANGELOG.md) for release status.
+
+Google OAuth branding and homepage ownership are verified. Live calendar consent and notification delivery still need a production check. OAuth can use a configured Cloud Run client or a replacement prepared in the dashboard by a Power Admin or the owner. The Calendar tab is reserved for Power Admins and the owner. It offers Connect or Change Google Calendar and an expandable Google app settings panel. Google Auth Platform still reports a separate app/scope verification requirement. Satwik can promote Tarun from his verified staff account.

@@ -1,0 +1,13 @@
+*
+!package.json
+!package-lock.json
+!client/
+!client/**
+!scripts/
+!scripts/build.mjs
+!server/
+!server/**
+!database/
+!database/**
+!shared/
+!shared/**

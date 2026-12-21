@@ -9,15 +9,27 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node server/start.mjs",
-    "dev": "node --watch-path=client --watch-path=server --watch-path=scripts --watch-path=database scripts/dev.mjs",
+    "dev": "node --watch-path=client --watch-path=server --watch-path=shared --watch-path=scripts --watch-path=database scripts/dev.mjs",
     "test": "node --test",
     "enquiries": "node scripts/enquiries.mjs"
   },
   "dependencies": {
+    "@google-cloud/firestore": "9.4.1",
+    "@google/adk": "2.6.0",
+    "nodemailer": "10.6.1",
     "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react-dom": "19.2.7",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "esbuild": "0.18.20"
+    "esbuild": "0.28.2"
+  },
+  "overrides": {
+    "gaxios@6.7.1": {
+      "uuid": "11.1.1"
+    },
+    "gcp-metadata@8.1.4": {
+      "gaxios": "7.3.1"
+    }
   }
 }

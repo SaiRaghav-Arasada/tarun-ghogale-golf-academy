@@ -1,0 +1,54 @@
+.caddie-launcher { position: fixed; z-index: 8; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); min-height: 50px; display: flex; align-items: center; gap: 7px; padding: 5px 14px 5px 6px; border: 1px solid #779657; border-radius: 28px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: .86rem; box-shadow: 0 5px 18px #10251b38; }
+.caddie-launcher-short { display: none; }
+.caddie-launcher:hover { background: #254638; }
+.caddie-dialog { width: min(720px, calc(100% - 36px)); overflow: hidden; }
+.caddie { height: min(700px, calc(100dvh - 40px)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.caddie-header { position: relative; display: flex; align-items: center; gap: 13px; min-height: 66px; padding: 12px 62px 12px 20px; color: var(--paper); background: var(--ink); }
+.caddie-header h2 { font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1; }
+.caddie-header .close-dialog { top: 50%; right: 8px; transform: translateY(-50%); color: var(--paper); border-color: transparent; background: transparent; }
+.caddie-header .close-dialog:hover { background: #385747; }
+.caddie-ball { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--lime); }
+.caddie-transcript { display: grid; grid-auto-rows: max-content; gap: 12px; padding: 20px 22px; overflow-y: auto; overscroll-behavior: contain; background: #eff3ed; }
+.caddie-transcript:focus-visible { outline-offset: -3px; }
+.caddie-turn { display: flex; min-width: 0; }
+.caddie-visitor { justify-content: end; }
+.caddie-bubble { width: fit-content; max-width: min(88%, 52ch); padding: 9px 13px; border: 1px solid #d7e1d5; border-radius: 12px 12px 12px 3px; background: #fcfdf9; color: var(--ink); font-size: .95rem; line-height: 1.55; overflow-wrap: anywhere; }
+.caddie-visitor .caddie-bubble { border-color: #254638; border-radius: 12px 12px 3px 12px; background: #254638; color: var(--paper); }
+.caddie-thinking { color: var(--muted); font-size: .82rem; }
+.caddie-controls { padding: 12px 20px 13px; border-top: 1px solid var(--line); background: var(--paper); }
+.caddie-entry > div { display: flex; gap: 6px; }
+.caddie-entry input { width: 100%; min-width: 0; min-height: 46px; border: 1px solid #738674; border-radius: 8px; padding: 6px 10px; background: white; color: var(--ink); font: inherit; }
+.caddie-entry button { min-width: 46px; padding: 8px; }
+.caddie-entry small { display: block; margin-top: 5px; color: var(--muted); font-size: .74rem; line-height: 1.35; }
+.caddie-entry small a { text-decoration: underline; text-underline-offset: 2px; }
+.caddie-review { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border-radius: 24px; border: 1px solid #87a261; background: var(--lime); color: var(--ink); font-size: .875rem; font-weight: 650; text-align: start; }
+.caddie-review:hover { background: #f2facb; }
+.caddie-review .icon { width: 16px; height: 16px; flex: none; }
+.caddie-review:dir(rtl) .icon:last-child { transform: scaleX(-1); }
+footer { padding-bottom: 64px; }
+@media (max-width: 840px) {
+  .caddie-launcher {
+    inset-inline-end: auto;
+    inset-inline-start: max(5px, env(safe-area-inset-left));
+    width: calc(var(--side-nav-width) - 10px);
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    font-size: .75rem;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .caddie-launcher img { width: 29px; height: 29px; }
+  .caddie-launcher-label { display: none; }
+  .caddie-launcher-short { display: block; }
+}
+@media (max-width: 560px) {
+  .caddie-launcher { bottom: max(12px, env(safe-area-inset-bottom)); }
+  .caddie-dialog { width: calc(100% - 12px); max-width: none; max-height: calc(100dvh - 20px); }
+  .caddie { height: min(740px, calc(100dvh - 20px)); }
+  .caddie-header { padding-inline-start: 14px; }
+  .caddie-controls { padding-inline: 12px; }
+  .caddie-transcript { padding: 14px 12px; }
+  .caddie-bubble { max-width: 91%; }
+}

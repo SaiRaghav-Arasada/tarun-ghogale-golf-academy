@@ -1,0 +1,126 @@
+[
+  {
+    "src": "/assets/instagram-junior.jpg",
+    "title": "The next generation",
+    "description": "A moment on the course with a junior golfer.",
+    "alt": "Tarun and a junior golfer together on the golf course",
+    "date": "September 2026",
+    "post": "DdZOR_ZqppZe90zr53OtRDBTw1Yi76zb27Jvmk0",
+    "category": "Community",
+    "hidden": true
+  },
+  {
+    "src": "/assets/instagram-group.jpg",
+    "title": "The company we keep",
+    "description": "Golf, camaraderie and a day shared with fellow players.",
+    "alt": "A group of golfers posing together at a golf event",
+    "date": "November 2026",
+    "post": "DfPIbDRxPGfD4R8_rgEvSM7XEPq95zASxEoWiE0",
+    "category": "Community",
+    "hidden": true
+  },
+  {
+    "src": "/assets/album-swing-in-motion.webp",
+    "title": "A swing in motion",
+    "description": "A full follow-through from the tee.",
+    "alt": "A golfer in a yellow shirt finishing a golf swing",
+    "date": "August 2023",
+    "post": "CwDSWy3v5KWHqFQ4e7D-Zne2WzcNydif0LdKQo0",
+    "category": "On the course"
+  },
+  {
+    "src": "/assets/album-learning-together.webp",
+    "title": "Learning together",
+    "description": "Sharing ideas and working through the game on the putting green.",
+    "alt": "Golfers gathered around an instructor on a putting green",
+    "date": "April 2022",
+    "post": "Cc8I8P0h6gEujoIl2wCK7wG06ynu-E0lgIcN_c0",
+    "category": "Coaching",
+    "hidden": true
+  },
+  {
+    "src": "/assets/album-evening-fairways.webp",
+    "title": "The evening round",
+    "description": "Soft evening light across the fairways and surrounding hills.",
+    "alt": "A golf course and hills beneath a softly lit evening sky",
+    "date": "January 2023",
+    "post": "CnKUy88vi268fSSMAKgKYwMsfLl_OViBZTsBvg0",
+    "category": "On the course"
+  },
+  {
+    "src": "/assets/album-short-game-session.webp",
+    "title": "Around the green",
+    "description": "A shared short-game practice session.",
+    "alt": "A group of golfers practising around the green with an instructor",
+    "date": "September 2022",
+    "post": "CiWaaONIjCKD5Ay49dl05rkqmu0D-83Mxcn7ok0",
+    "category": "Coaching",
+    "hidden": true
+  },
+  {
+    "src": "/assets/album-among-the-hills.webp",
+    "title": "Among the hills",
+    "description": "A moment on the green, framed by the landscape.",
+    "alt": "A golfer beside a flagstick with green hills in the background",
+    "date": "December 2022",
+    "post": "CmMPYWuv6jlhMTOZPjMVJq8FL5ZRHmF4j2BaME0",
+    "category": "On the course"
+  },
+  {
+    "src": "/assets/album-from-the-tee.webp",
+    "title": "From the tee",
+    "description": "One shot, a clear target and a fresh start.",
+    "alt": "A golfer in a red shirt completing a tee shot",
+    "date": "March 2022",
+    "post": "Cbl8vMgokCa4_ywJZV8JiZiIbnLcJknj-1hkgo0",
+    "category": "On the course"
+  },
+  {
+    "src": "/assets/academy-putting.webp",
+    "title": "Putting alignment",
+    "description": "Alignment rods help set a starting line for the putt.",
+    "alt": "A golfer addresses a ball between two alignment rods while an instructor watches",
+    "category": "Coaching",
+    "order": -6
+  },
+  {
+    "src": "/assets/academy-clinic.webp",
+    "title": "A group clinic",
+    "description": "Golfers gather for a demonstration before taking their own turns.",
+    "alt": "A group watches an instructor holding a club beside the practice area",
+    "category": "Community",
+    "order": -5
+  },
+  {
+    "src": "/assets/academy-clubface.webp",
+    "title": "Reading the clubface",
+    "description": "The group gets a closer look at how the clubface sits at address.",
+    "alt": "An instructor holds up an iron and points to the clubhead as golfers look on",
+    "category": "Coaching",
+    "order": -4
+  },
+  {
+    "src": "/assets/academy-bunker.webp",
+    "title": "Bunker practice",
+    "description": "The group watches a demonstration from the sand.",
+    "alt": "Golfers stand in a sand bunker watching a demonstration",
+    "category": "Coaching",
+    "order": -3
+  },
+  {
+    "src": "/assets/academy-practice-green.webp",
+    "title": "On the practice green",
+    "description": "Balls and alignment rods laid out for short-game practice.",
+    "alt": "Golf balls, alignment rods and a tripod on a green framed by hills",
+    "category": "On the course",
+    "order": -2
+  },
+  {
+    "src": "/assets/academy-video-feedback.webp",
+    "title": "Swing video feedback",
+    "description": "A tripod-mounted phone records a swing so it can be reviewed during the lesson.",
+    "alt": "An instructor gestures beside a phone on a tripod while a golfer watches",
+    "category": "Coaching",
+    "order": -1
+  }
+]
