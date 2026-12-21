@@ -46,6 +46,8 @@ The cloud release script binds `golf-academy-smtp-password` to the private worke
 
 ## Production release
 
+The [Cloud Run deployment skill](../.agents/skills/gcp-cloud-run-deploy/SKILL.md) provides a reusable release procedure with placeholders for installation-specific values.
+
 | Resource | Current identity |
 | --- | --- |
 | Google Cloud project | `tarun-ghogale-golf-academy` |
@@ -81,7 +83,7 @@ To inspect the mapping, run the following command.
 
 ### Routine releases
 
-For an existing installation, deploy the website with the existing build identity and a temporary staging tag. Verify the tagged site, then deploy the private worker from the same image digest. Preserve the configured identities, settings, secret references and scheduler. Promote the verified revisions and remove the staging tag. Use the full deployment script when provisioning the infrastructure.
+For an existing installation, deploy the website with the existing build identity and a temporary staging tag. Verify the tagged site. When the release changes shared modules, persistence or the worker, deploy the private worker from the same image digest and verify compatibility before promotion. For website-only presentation changes, the existing worker may continue serving. Preserve the configured identities, settings, secret references and scheduler. Promote the verified revisions and remove the staging tag. Use the full deployment script when provisioning the infrastructure.
 
 Check the website root, admin entry, public program and album APIs, privacy page and a video byte range. Confirm that the public page loads the public bundles, the admin page loads the staff bundles, and the private worker denies unauthenticated requests.
 

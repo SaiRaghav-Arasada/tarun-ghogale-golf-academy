@@ -2,6 +2,8 @@
 
 ## Current workspace release
 
+- Documented the Cloud Run deployment procedure in a reusable repository skill with generic project and account placeholders. No production configuration or rollout was changed by this documentation update.
+
 - Moved the persistent phone navigation and its Caddie launcher to the left side.
 - The local build and all 15 tests passed. Desktop Chromium, iPhone-profile WebKit and a 320 px phone viewport verified the navigation and booking controls. Production deployment is pending while Cloud Shell is unavailable.
 

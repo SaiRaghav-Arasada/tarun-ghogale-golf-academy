@@ -7,6 +7,7 @@ Start with the functional specification for visitor and staff workflows. Use the
 | [Functional specification](FUNCTIONAL-SPECIFICATION.md) | Screens, visitor flows, validation, and expected outcomes |
 | [Technical specification](TECHNICAL-SPECIFICATION.md) | Architecture, source layout, HTTP contracts, persistence, and email delivery |
 | [Operations and QA](OPERATIONS-AND-QA.md) | Local setup, configuration, Google Cloud rollout, smoke checks, and troubleshooting |
+| [Cloud Run deployment skill](../.agents/skills/gcp-cloud-run-deploy/SKILL.md) | Reusable, redacted step-by-step provisioning, staged deployment, verification, and rollback |
 | [Staff and booking specification](STAFF-AND-BOOKING.md) | Discussion booking, verified account applications, assignments, and permissions |
 | [Change log](CHANGELOG.md) | What changed and which environments have been verified |
 | [Photo sources](PHOTO-SOURCES.md) | Image provenance and placements |
