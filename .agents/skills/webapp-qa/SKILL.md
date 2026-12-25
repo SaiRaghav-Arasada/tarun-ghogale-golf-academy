@@ -28,7 +28,7 @@ Use representative profiles such as 1440 × 960 desktop Chromium, 390 × 664 iPh
 
 Check the following against the current design.
 
-- Main navigation remains visible and usable. On phones the current design uses the left-side navigation and compact Caddie launcher. Verify the content and navigation bounding rectangles do not overlap, links are reachable at short heights, and there is no horizontal page overflow.
+- On phones, verify that Menu opens the left panel over full-width content and closes on selection, Escape or outside tap. Check the Caddie launcher, short-viewport scrolling and horizontal overflow.
 - Begin at `/` with the original hero photograph, About Me biography, and booking action. Verify the existing slideshow controls, image crop, loading state and reduced-motion behavior.
 - Navigate to `/programs`, `/gallery` and `/contact`, reload each direct route and use browser back and forward. Verify `/about` redirects to `/#coach` and old homepage anchors redirect appropriately.
 - Check typography, contrast, touch target size, content wrapping and focus outlines. Inspect the whole viewport and lower-page content, especially the footer and positioning of fixed elements.

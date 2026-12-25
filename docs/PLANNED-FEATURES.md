@@ -1,6 +1,6 @@
 # Planned work
 
-Deploy the tested left-side mobile navigation and Caddie launcher to the public Cloud Run service and verify the live layout.
+Publish and confirm the collapsible mobile menu and revised chat footer.
 
 The enquiry time picker, direct Google Calendar integration, staff dashboard and staff approval flow are implemented in the workspace. See the [staff and booking specification](STAFF-AND-BOOKING.md) for the current flows and acceptance criteria and the [change log](CHANGELOG.md) for release status.
 

@@ -130,7 +130,7 @@ export function Caddie({ onReview, onClose }) {
             value={text} onChange={event => setText(event.target.value)} placeholder="Type your message…" />
           <button className="btn btn-dark" type="submit" aria-label="Send message" disabled={!text.trim() || busy}><Icon name="send" /></button>
         </div>
-        <small id="caddie-privacy">Gemini processes this chat. 18+ · <a href="/privacy.html#caddie" target="_blank" rel="noopener">Privacy</a></small>
+        <small id="caddie-privacy"><a href="/privacy.html#caddie" target="_blank" rel="noopener">Privacy</a></small>
       </form>
     </div>
   </section>;

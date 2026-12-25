@@ -101,7 +101,7 @@ If a release needs to be reversed, identify the previous known-good revisions fo
 
 | Case | Check |
 | --- | --- |
-| Landing page | Verify the first screen shows the introduction, booking action and original lead photo. Verify the About Me biography on Home and direct visits and refresh on Programs, Gallery and Contact Us. Verify horizontal desktop navigation and the persistent left-side mobile navigation, including its compact icon labels, accessible names, short viewports and focus return after booking. Open an old homepage section link and verify it redirects to the corresponding page. |
+| Landing page | Verify the first screen shows the introduction, booking action and original lead photo. Verify the About Me biography on Home and direct visits and refresh on Programs, Gallery and Contact Us. Verify horizontal desktop navigation and the collapsible left menu, including full-width content when closed, touch navigation, outside dismissal, Escape, short viewports and focus return to Menu after booking. Open an old homepage section link and verify it redirects to the corresponding page. |
 | Typography | Main title and section headings remain proportionate at narrow and wide widths. Buttons still fit and display clearly. |
 | Program details | Each of the three cards opens the correct image. Compare the visible frame with the source image, including its edges, and ensure the description is reachable by scrolling. |
 | Lesson finder | Try a new golfer choosing to get started, someone interested in private coaching, and a group. Check the three corresponding suggestions and editable form selections. |

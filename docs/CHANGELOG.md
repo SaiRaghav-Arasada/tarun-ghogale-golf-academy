@@ -2,12 +2,16 @@
 
 ## Current workspace release
 
+- Replaced the fixed phone column with a collapsible left Menu and restored full-width content. The Caddie footer now shows only the Privacy link. The privacy page retains processing and age details.
+- Local build and all 15 tests passed. Touch checks covered 390 px WebKit, 320 px Chromium and short landscape Chromium. Desktop Chromium at 1440 px verified horizontal navigation. All four profiles checked booking and Caddie access.
+
 - Added reusable production-readiness, web app QA and ADK agent development skills. The skills describe code review, regression checks, and natural-language enquiry testing with fictional data. This documentation release does not change the application or production deployment.
 
 - Documented the Cloud Run deployment procedure in a reusable repository skill with generic project and account placeholders. No production configuration or rollout was changed by this documentation update.
 
 - Moved the persistent phone navigation and its Caddie launcher to the left side.
-- The local build and all 15 tests passed. Desktop Chromium, iPhone-profile WebKit and a 320 px phone viewport verified the navigation and booking controls. Production deployment is pending while Cloud Shell is unavailable.
+- The local build and all 15 tests passed. The latest local check verified the left menu and Caddie on 390 px WebKit and 320 px Chromium across all four public pages, plus desktop navigation at 1440 px and booking dialog access.
+- Website revision `golf-academy-00053-tur` serves 100% of traffic. Staging and public HTTPS checks verified the left menu and Caddie on all four public pages at 390 px in WebKit and 320 px in Chromium, horizontal navigation at 1440 px, and booking dialog access. Both environments matched the four built bundles and passed route, staff access and video range checks. Phone tests used emulation.
 
 - Improved phone layouts with a slimmer right-side navigation, icon labels, a more prominent first photo, full-width booking action, and single-column gallery.
 - The local build and all 15 tests passed. Browser checks passed in desktop Chromium, iPhone-profile WebKit and a 320 px phone viewport. Local iPhone-profile checks also verified the Caddie dialogue and gallery photo viewer.

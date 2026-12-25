@@ -4,11 +4,11 @@ import { InstallApp } from './InstallApp.jsx';
 import { publicPages } from '../../shared/public-pages.js';
 
 const sections = [
-  { path: '/#coach', label: 'About Me', short: 'About', icon: 'users' },
-  { label: 'Book a Session', short: 'Book', icon: 'calendar' },
-  { ...publicPages.programs, short: 'Programs', icon: 'flag' },
-  { ...publicPages.gallery, short: 'Gallery', icon: 'layers' },
-  { ...publicPages.contact, short: 'Contact', icon: 'mail' }
+  { path: '/#coach', label: 'About Me', icon: 'users' },
+  { label: 'Book a Session', icon: 'calendar' },
+  { ...publicPages.programs, icon: 'flag' },
+  { ...publicPages.gallery, icon: 'layers' },
+  { ...publicPages.contact, icon: 'mail' }
 ];
 
 function Brand() {
@@ -17,17 +17,47 @@ function Brand() {
   </a>;
 }
 export function Header({ onEnquire, page }) {
-  return <header className="site-header" id="top"><div className="wrap header-row">
-    <Brand />
-    <nav id="main-nav" className="main-nav" aria-label="Main navigation">
-      {sections.map(({ path, label, short, icon }) => {
-        const content = <><Icon name={icon} /><span className="nav-label">{label}</span><span className="nav-short" aria-hidden="true">{short}</span></>;
-        return !path
-          ? <button key={label} type="button" aria-label={label} onClick={event => onEnquire(event.currentTarget)}>{content}</button>
-          : <a key={path} href={path} aria-label={label}
-            aria-current={path === '/#coach' && page === 'home' ? 'location' : publicPages[page].path === path ? 'page' : undefined}>{content}</a>;
-      })}
-    </nav>
+  const [expanded, setExpanded] = useState(false);
+  const toggle = useRef(null);
+  useEffect(() => {
+    if (!expanded) return;
+    const desktop = window.matchMedia('(min-width: 841px)');
+    const collapse = () => setExpanded(false);
+    function handleEscape(event) {
+      if (event.key === 'Escape') dismiss();
+    }
+    desktop.addEventListener('change', collapse);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      desktop.removeEventListener('change', collapse);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [expanded]);
+  function dismiss() {
+    setExpanded(false);
+    toggle.current?.focus({ preventScroll: true });
+  }
+  return <header className="site-header" id="top"
+    onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setExpanded(false); }}>
+    <div className="wrap header-row">
+      <button className="menu-toggle" type="button" ref={toggle} aria-expanded={expanded}
+        aria-controls="main-nav" onClick={() => setExpanded(!expanded)}>
+        <Icon name={expanded ? 'close' : 'menu'} />Menu
+      </button>
+      <Brand />
+      {expanded && <div className="menu-shade" aria-hidden="true" onClick={dismiss} />}
+      <nav id="main-nav" className="main-nav" aria-label="Main navigation">
+        {sections.map(({ path, label, icon }) => {
+          const content = <><Icon name={icon} /><span className="nav-label">{label}</span></>;
+          return !path
+            ? <button key={label} type="button" aria-label={label} onClick={event => {
+                setExpanded(false);
+                onEnquire(expanded ? toggle.current : event.currentTarget);
+              }}>{content}</button>
+            : <a key={path} href={path} aria-label={label} onClick={() => setExpanded(false)}
+              aria-current={path === '/#coach' && page === 'home' ? 'location' : publicPages[page].path === path ? 'page' : undefined}>{content}</a>;
+        })}
+      </nav>
   </div></header>;
 }
 const heroPhotos = [
