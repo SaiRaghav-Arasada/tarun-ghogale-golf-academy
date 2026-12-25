@@ -4,6 +4,7 @@
 
 - Replaced the fixed phone column with a collapsible left Menu and restored full-width content. The Caddie footer now shows only the Privacy link. The privacy page retains processing and age details.
 - Local build and all 15 tests passed. Touch checks covered 390 px WebKit, 320 px Chromium and short landscape Chromium. Desktop Chromium at 1440 px verified horizontal navigation. All four profiles checked booking and Caddie access.
+- Cloud Run revision `golf-academy-00055-yog` serves 100% of traffic. Staged and live checks passed on all four profiles for menu interactions, booking, the Privacy-only chat footer and page navigation. Routes, staff access protection, video ranges and bundles passed. Phone checks used emulation.
 
 - Added reusable production-readiness, web app QA and ADK agent development skills. The skills describe code review, regression checks, and natural-language enquiry testing with fictional data. This documentation release does not change the application or production deployment.
 
