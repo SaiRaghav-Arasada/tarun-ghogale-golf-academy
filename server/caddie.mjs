@@ -1,6 +1,7 @@
 import { experiences, focuses, programChoices, parties, caddieTextLimit } from '../shared/enquiry.js';
 import { json } from './responses.mjs';
 
+const intents = ['fees', 'availability', 'options', 'browse', 'review', 'join'];
 const options = {
   experience: experiences.map(([id]) => id),
   goal: focuses.map(([id]) => id),
@@ -8,7 +9,7 @@ const options = {
   party: parties.map(([id]) => id)
 };
 const contactFields = ['name', 'email', 'phone'];
-const questions = ['experience', 'goal', 'party', ...contactFields];
+const questions = ['experience', 'goal', 'party', 'interest', ...contactFields];
 const digitSets = ['٠١٢٣٤٥٦٧٨٩', '۰۱۲۳۴۵۶۷۸۹', '०१२३४५६७८९', '০১২৩৪৫৬৭৮৯', '੦੧੨੩੪੫੬੭੮੯',
   '૦૧૨૩૪૫૬૭૮૯', '୦୧୨୩୪୫୬୭୮୯', '௦௧௨௩௪௫௬௭௮௯', '౦౧౨౩౪౫౬౭౮౯', '೦೧೨೩೪೫೬೭೮೯',
   '൦൧൨൩൪൫൬൭൮൯', '๐๑๒๓๔๕๖๗๘๙'];
@@ -46,7 +47,7 @@ function contactDetails(result, message) {
 export function createCaddie(records, { project = process.env.ACADEMY_CADDIE_PROJECT, classify, now = Date.now } = {}) {
   let runtime;
   const model = classify ?? (project ? (text, draftContext) => {
-    runtime ??= import('./caddie-agent.mjs').then(({ createEnquiryAgent }) => createEnquiryAgent({ project, options }));
+    runtime ??= import('./caddie-agent.mjs').then(({ createEnquiryAgent }) => createEnquiryAgent({ project, options: { ...options, intent: intents } }));
     return runtime.then(agent => agent(text, draftContext));
   } : null);
 
@@ -61,6 +62,8 @@ export function createCaddie(records, { project = process.env.ACADEMY_CADDIE_PRO
     const draftContext = {
       question: questions.includes(input.question) ? input.question : null,
       preferences: cleanPreferences(input.preferences),
+      ...(input.browsing === true ? { browsing: true } : {}),
+      ...(input.goalAsked === true ? { goalAsked: true } : {}),
       language: cleanLanguage(input.language),
       knownContact: Array.isArray(input.knownContact) ? contactFields.filter(field => input.knownContact.includes(field)) : []
     };
@@ -84,6 +87,7 @@ export function createCaddie(records, { project = process.env.ACADEMY_CADDIE_PRO
       const reply = translated && typeof result.reply === 'string' ? result.reply.trim().slice(0, 480) : '';
       const reviewLabel = translated && typeof result.reviewLabel === 'string' ? result.reviewLabel.trim().slice(0, 70) : '';
       return json({ preferences: cleanPreferences(result), language,
+        ...(intents.includes(result.intent) ? { intent: result.intent } : {}),
         ...(reply ? { reply } : {}),
         ...(reviewLabel ? { reviewLabel } : {}),
         ...(Object.keys(contact).length ? { contact } : {}),

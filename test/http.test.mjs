@@ -146,6 +146,9 @@ test('Caddie collects visitor-supplied contact details and limits model requests
       classify: async (text, draftContext) => {
         calls++;
         lastContext = draftContext;
+        if (text === 'What are the fees?') return { intent: 'fees' };
+        if (text === 'Yes') return { intent: 'join' };
+        if (text === 'Unknown intent') return { intent: 'submit' };
         if (text.startsWith('मी')) return { experience: 'new', name: 'Test Golfer', phone: '+910000000001',
           language: 'mr', reply: 'तुमचा ईमेल पत्ता काय आहे?', reviewLabel: 'चौकशी तपासा' };
         return { experience: 'new', goal: 'short-game', program: 'other', party: 'solo', name: 'Test Golfer', email: 'golfer@example.com', phone: '+910000000001' };
@@ -165,7 +168,12 @@ test('Caddie collects visitor-supplied contact details and limits model requests
     assert.equal(first.status, 200);
     assert.deepEqual(lastContext, { question: 'party', preferences: { experience: 'new', goal: 'start' }, language: 'en', knownContact: [] });
     assert.deepEqual(JSON.parse(first.body), { preferences: { experience: 'new', goal: 'short-game', party: 'solo' }, language: 'en' });
-    for (let index = 3; index < 10; index++) assert.ok(JSON.parse((await ask('Putting')).body).preferences);
+    assert.equal(JSON.parse((await ask('What are the fees?')).body).intent, 'fees');
+    const join = await ask('Yes', { question: 'interest', browsing: true, goalAsked: true, knownContact: ['email', 'invalid'] });
+    assert.equal(JSON.parse(join.body).intent, 'join');
+    assert.deepEqual(lastContext, { question: 'interest', browsing: true, goalAsked: true, language: 'en', knownContact: ['email'], preferences: {} });
+    assert.equal(JSON.parse((await ask('Unknown intent')).body).intent, undefined);
+    for (let index = 6; index < 10; index++) assert.ok(JSON.parse((await ask('Putting')).body).preferences);
     assert.deepEqual(JSON.parse((await ask('Putting')).body), { preferences: null });
     assert.equal(calls, 10);
     time += 60000;
