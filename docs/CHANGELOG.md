@@ -189,3 +189,4 @@ Show slots now displays Google availability separately from saved records and re
 ## Photo additions
 
 Added a backswing lesson, a group portrait and a putting demonstration to the gallery and homepage rotation. The opening slide stays first. Existing album IDs are preserved.
+- Build and 25 local tests passed. Cloud Run routed 100% to website revision golf-academy-00063-xax. Preview and production checks opened the three images in the gallery at 390 and 1440 px, checked their focus settings and verified the opening homepage image. Route and bundle checks passed.
