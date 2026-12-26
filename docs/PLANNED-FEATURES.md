@@ -1,8 +1,6 @@
 # Planned work
 
-Pending release verification: compare Show slots with visitor availability for the same dates on the connected calendar using read-only checks.
-
-Pending release: deploy the staff photo preview and dashboard fixes, then verify the public album and unauthenticated preview protection. Use an isolated environment for staff writes.
+Verify the authenticated Show slots results against visitor availability with the connected production calendar.
 
 Follow up on the [responsive UX review](UX-REVIEW.md), particularly floating chat overlap, small link targets, form text and landscape chat space.
 

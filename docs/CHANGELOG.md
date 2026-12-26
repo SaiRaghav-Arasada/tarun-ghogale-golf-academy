@@ -1,5 +1,10 @@
 # Change log
 
+## Admin release verification
+
+Cloud Run routed 100% to website revision `golf-academy-00061-cew` and worker revision `golf-academy-email-00014-bay`. Staged and production routes, bundle comparisons, protected endpoints and media range checks passed. Chromium at 1440 px and WebKit at 320 and 390 px checked the sign-in screen, home, gallery and enlarged viewer. Signed-in writes and simulated calendar tests were local only. The staged worker denied anonymous access.
+
+
 Staff can select a focus point on upload and edit, preview three crops and publish the chosen framing. The gallery viewer keeps the full image.
 
 Show slots now displays Google availability separately from saved records and reports free/busy failures. Local build and 25 tests passed. Chromium at 1440 px and WebKit at 390 and 320 px switched between a saved slot and an empty day, returned to the original date and displayed a simulated Google opening. Live calendar verification remains pending.
