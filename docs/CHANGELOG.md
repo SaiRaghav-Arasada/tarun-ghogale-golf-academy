@@ -3,7 +3,8 @@
 ## Current workspace release
 
 - Updated the Caddie prompt and English dialogue to suggest a lesson based on coaching needs, handle questions about fees and availability, respect browsing, ask only for missing contact details and allow earlier editable review. Submission still requires the visitor to send the form.
-- Local build and 21 tests passed. Simulated model replies on mobile WebKit and desktop Chromium verified the coaching goal, missing-contact follow-up, draft prefill and review without sending. Live Gemini evaluation and rollout are pending.
+- Local build and 21 tests passed. Simulated model replies on mobile WebKit and desktop Chromium verified the coaching goal, missing-contact follow-up, draft prefill and review without sending. Staging used live Gemini for English, Hindi and Marathi, including a fee question and a synthetic private coaching enquiry.
+- Cloud Run revision `golf-academy-00058-hov` received 100% of website traffic. Production checks verified routes, staff protection, video byte ranges, matching bundles, navigation and dialogs across four browser profiles. A live English chat populated the editable form without submitting it. See the [UX review](UX-REVIEW.md) for the separate layout findings and device limitations.
 
 - Replaced the fixed phone column with a collapsible left Menu and restored full-width content. The Caddie footer now shows only the Privacy link. The privacy page retains processing and age details.
 - Local build and all 15 tests passed. Touch checks covered 390 px WebKit, 320 px Chromium and short landscape Chromium. Desktop Chromium at 1440 px verified horizontal navigation. All four profiles checked booking and Caddie access.

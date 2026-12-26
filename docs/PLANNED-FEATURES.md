@@ -1,6 +1,6 @@
 # Planned work
 
-Verify the revised Caddie prompt with live Gemini in multiple languages, stage and publish the updated enquiry flow, and check the public review handoff.
+Follow up on the [responsive UX review](UX-REVIEW.md), particularly floating chat overlap, small link targets, form text and landscape chat space.
 
 The enquiry time picker, direct Google Calendar integration, staff dashboard and staff approval flow are implemented in the workspace. See the [staff and booking specification](STAFF-AND-BOOKING.md) for the current flows and acceptance criteria and the [change log](CHANGELOG.md) for release status.
 

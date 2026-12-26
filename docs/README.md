@@ -6,6 +6,7 @@ Start with the functional specification for visitor and staff workflows. Use the
 | --- | --- |
 | [Functional specification](FUNCTIONAL-SPECIFICATION.md) | Screens, visitor flows, validation, and expected outcomes |
 | [Technical specification](TECHNICAL-SPECIFICATION.md) | Architecture, source layout, HTTP contracts, persistence, and email delivery |
+| [Website and phone UX review](UX-REVIEW.md) | Measured targets, form sizes, layout findings and recommended changes |
 | [Operations and QA](OPERATIONS-AND-QA.md) | Local setup, configuration, Google Cloud rollout, smoke checks, and troubleshooting |
 | [Cloud Run deployment skill](../.agents/skills/gcp-cloud-run-deploy/SKILL.md) | Reusable, redacted step-by-step provisioning, staged deployment, verification, and rollback |
 | [Production readiness skill](../.agents/skills/production-readiness/SKILL.md) | Code cleanup, dependency and security review, reliability, and release evidence |
