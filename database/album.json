@@ -122,5 +122,35 @@
     "alt": "An instructor gestures beside a phone on a tripod while a golfer watches",
     "category": "Coaching",
     "order": -1
+  },
+  {
+    "src": "/assets/backswing-lesson.webp",
+    "title": "Finding the backswing",
+    "alt": "A coach guides a golfer’s hands at the top of the backswing on a practice mat",
+    "description": "A one-to-one lesson on where the hands and club should finish in the backswing.",
+    "category": "Coaching",
+    "order": -9,
+    "focusX": 50,
+    "focusY": 29
+  },
+  {
+    "src": "/assets/golfers-together.webp",
+    "title": "Together on the green",
+    "alt": "Golfers pose with presentation bags and putters on a sunny green",
+    "description": "A group photo after a day on the green.",
+    "category": "Community",
+    "order": -8,
+    "focusX": 50,
+    "focusY": 68
+  },
+  {
+    "src": "/assets/putting-line.webp",
+    "title": "Reading the putting line",
+    "alt": "Golfers watch a putting demonstration along a string line towards the hole",
+    "description": "A group follows the path of a putt from the ball to the cup.",
+    "category": "Coaching",
+    "order": -7,
+    "focusX": 50,
+    "focusY": 36
   }
 ]

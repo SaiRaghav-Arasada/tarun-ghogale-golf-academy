@@ -30,3 +30,7 @@ The academy supplied these photos. Web-ready copies use descriptive alternative 
 - `academy-putting.webp`, `academy-clubface.webp`, `academy-bunker.webp`, `academy-practice-green.webp`, and `academy-video-feedback.webp` appear in the album.
 
 The junior, event group, learning together, and short-game Instagram photos are hidden in the album by default. Their entries remain available in the staff panel.
+
+## Academy photographs supplied directly
+
+The backswing lesson (960 × 1280), golfers together (738 × 1600) and putting line (738 × 1600) are full-frame WebP copies of the three supplied JPEGs. Their gallery entries follow the original 14 IDs. Display focus is editable in Photos.

@@ -185,3 +185,7 @@ Show slots now displays Google availability separately from saved records and re
 - Added phone details to the website enquiry form, SQLite and Firestore records, staff CLI, and email data.
 - Added a level and goal questionnaire, mobile menu and form layout refinements, timeout handling for program loading, and form focus updates.
 - Preserved older enquiries through migrations. Existing SQLite rows can have no phone number, experience, or lesson focus.
+
+## Photo additions
+
+Added a backswing lesson, a group portrait and a putting demonstration to the gallery and homepage rotation. The opening slide stays first. Existing album IDs are preserved.
