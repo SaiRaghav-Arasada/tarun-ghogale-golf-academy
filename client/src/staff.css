@@ -29,7 +29,12 @@
 .staff-enquiry a { text-decoration: underline; overflow-wrap: anywhere; }
 .staff-message { padding: 10px; background: var(--sage); white-space: pre-wrap; overflow-wrap: anywhere; }
 .staff-booking-note { padding: 10px 12px; border-left: 3px solid #66853c; background: #edf3e4; }
-.staff-photo-thumb { width: 120px; max-height: 100px; object-fit: contain; }
+.staff-card > .staff-photo-summary { display: grid; grid-template-columns: minmax(72px, 15%) 1fr auto; align-items: center; gap: 14px; cursor: pointer; overflow-wrap: anywhere; }
+.staff-photo-summary::-webkit-details-marker { display: none; }
+.staff-photo-summary::after { content: "+"; font-size: 1.5rem; }
+details[open] > .staff-photo-summary::after { content: "−"; }
+.staff-photo-thumb { width: 100%; height: 96px; object-fit: contain; background: #e8eee6; border-radius: 6px; }
+.staff-form input, .staff-form select, .staff-form textarea { min-width: 0; max-width: 100%; font-size: 1rem; }
 .staff-form .staff-check { display: flex; align-items: center; gap: 8px; }
 .staff-check input { width: 18px; height: 18px; min-height: 0; accent-color: var(--ink); }
 .staff-google-setup { padding: 10px 13px; border: 1px solid var(--line); border-radius: 7px; background: #f0f3ec; }
@@ -41,9 +46,22 @@
 .staff-card > summary { min-height: 48px; padding-block: 10px; }
 @media (max-width: 730px) {
   .staff-wrap { width: min(calc(100% - 28px), 1040px); }
-  .staff-tabs { top: 0; margin-inline: -2px; }
+  .staff-tabs { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .staff-tabs button { white-space: normal; }
   .staff-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); }
 }
 
 .staff-heading p, .staff-card p { overflow-wrap: anywhere; }
 .staff-tabs button:focus-visible { outline-offset: -3px; }
+
+.crop-editor { display: grid; gap: 12px; min-width: 0; padding: 14px; background: #eef3eb; border-radius: 10px; }
+.crop-source { position: relative; width: fit-content; max-width: 100%; margin: auto; cursor: crosshair; overflow: hidden; }
+.crop-source img { display: block; width: auto; max-width: 100%; max-height: 42vh; }
+.crop-source span { position: absolute; width: 26px; height: 26px; border: 3px solid white; border-radius: 50%; box-shadow: 0 0 0 2px #153e32; transform: translate(-50%, -50%); pointer-events: none; }
+.crop-editor input[type=range] { width: 100%; padding: 0; accent-color: var(--ink); }
+.crop-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.crop-samples figure { margin: 0; font-size: .875rem; }
+.crop-samples img { display: block; width: 100%; height: auto; aspect-ratio: 1.16; object-fit: cover; border-radius: 6px; }
+.crop-samples figure:nth-child(2) img { aspect-ratio: 4/5; }
+.crop-samples figure:last-child img { aspect-ratio: 1.45; }
+.crop-editor button { justify-self: start; }

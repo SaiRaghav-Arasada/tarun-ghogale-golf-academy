@@ -1,5 +1,9 @@
 # Technical specification
 
+Photo metadata supports focusX and focusY as a pair of integer percentages from 0 to 100. Missing or null pairs use existing layout defaults. The gallery grid and homepage apply CSS object-position. The enlarged view uses contain. Staff upload previews use temporary blob URLs.
+
+Authenticated staff GET /api/staff/slots?from=YYYY-MM-DD&through=YYYY-MM-DD returns stored slots and googleCalendar status. Connected responses include availability from the visitor schedule or availabilityError if the lookup fails. Generated times are read-only.
+
 ## Architecture
 
 The browser loads the public site or the staff dashboard as a React application and calls a same-origin Node.js HTTP server. The public service serves the built files and exposes the program and enquiry endpoints. Local development uses SQLite. The production website uses Firestore and a separate Cloud Run service for email delivery.
@@ -162,6 +166,7 @@ Staff mutations use `POST` with `Content-Type: application/json` and `X-Academy-
 | `staff/calendar-config` | POST, Power Admin or owner | Legacy embedded schedule configuration; not used for enquiry booking |
 | `staff/enquiries` | GET and POST, staff | Read 50 at a time using an optional cursor, and update status and private notes. Booking fields are reserved for Power Admins and the owner. |
 | `staff/photos` | GET and POST, staff | List album metadata, upload a JPEG, or edit album metadata |
+| `staff/photos/{id}` | GET, staff | Preview an uploaded JPEG regardless of visibility. Requires a current session. Returns private, non-cacheable bytes, 401 for guests and 404 for missing uploads. |
 | `staff/programs` | POST, staff | Save overrides for an existing program |
 | `staff/mail` | GET and POST, Power Admin or owner | Read redacted email configuration or save recipients and encrypted SMTP settings |
 | `staff/accounts` | GET and POST, Power Admin or owner with role restrictions | Review applications, approve and decline, manage roles, suspend, restore and start resets |

@@ -1,5 +1,13 @@
 # Operations and QA
 
+Upload a portrait fixture, move focus with the keyboard, edit it again, publish and check the gallery image position after a fresh load. Check that enlarging the image retains the entire frame.
+
+Click Show slots for an empty day, then a day with a saved slot. Verify both results and the requested dates. With a simulated Google connection, compare free times to the visitor view. Simulate a provider failure and verify the error appears while saved bookings stay accessible.
+
+## Staff regression checks
+
+In a temporary database, upload a hidden JPEG. Filter Photos by Hidden, verify the thumbnail before expanding the row and confirm the visitor album excludes the ID. Check that the public image returns 404. Publish, verify public access, then hide again. Sign out and check the staff preview returns 401. Repeat with a bundled photo and check the slideshow. Save an enquiry after loading older records and check the note and page position. Publish a one-off time beyond the first week and check the date range. Save program text with blank duration. Change a fixture sender and then edit only recipients.
+
 ## Local setup
 
 From the project directory with Node.js 24 or later:

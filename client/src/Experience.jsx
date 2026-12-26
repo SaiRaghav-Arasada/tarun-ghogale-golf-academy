@@ -25,7 +25,7 @@ export function Album({ onPhoto, photos, albumStatus }) {
       {visible.map((photo, index) => (
         <figure key={photo.src} className="album-photo">
           <button className="album-open" onClick={() => onPhoto(visible, index)} aria-label={'Enlarge photo: ' + photo.title}>
-            <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <img src={photo.src} style={photo.focusX == null ? undefined : { objectPosition: photo.focusX + '% ' + photo.focusY + '%' }} alt={photo.alt} loading="lazy" />
             <span className="album-enlarge" aria-hidden="true"><Icon name="plus" /></span>
           </button>
           <figcaption><h3>{photo.title}</h3>{photo.date && <span>{photo.date}</span>}</figcaption>

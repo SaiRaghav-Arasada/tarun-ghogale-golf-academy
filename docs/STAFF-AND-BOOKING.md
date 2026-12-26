@@ -1,5 +1,9 @@
 # Booking and staff access specification
 
+Under Photos, choose a file or expand a photo. Tap the subject or adjust horizontal and vertical focus. Check Gallery, Desktop and Phone previews and use Upload or Save photo. Crops vary with screen shape. Centre focus restores 50% on both axes.
+
+Under Calendar, choose From and Through and press **Show slots**. The end date can be up to 91 days after the start. Expand each day to see visitor availability in India time. Saved appointments have their own controls. Use Google Calendar busy events to block generated times. If availability fails, saved records remain visible.
+
 ## Enquiry and Google Calendar booking
 
 The enquiry dialog collects contact information and coaching preferences, then lets the visitor optionally request a free discussion and pick an available date and time before submitting. A selection is reserved and booked as part of the same form submission. The visitor receives one reference and a Google Calendar invitation; the enquiry email and Power Admin inbox include the appointment details. If calendar booking is unavailable, the visitor can still send the enquiry for follow-up.
@@ -53,8 +57,8 @@ Owner identity is fixed in server code. Account requests cannot set their own ro
 | --- | --- |
 | Calendar | Connect or change the Google account using one button, review existing bookings and manage exceptional legacy slots. Routine availability comes from primary-calendar free/busy. |
 | Enquiries | List newest first with a button for older pages. Search loaded results and filter by status. Open a record to see the phone, experience, practice goal, program and message. Set status and a private follow-up note. |
-| Photos | Upload a photo with title, alternative text, caption, category and sort order. Edit or hide a bundled or uploaded album photo. The browser converts supported input images to JPEG at a maximum dimension of 1500 pixels and a maximum stored size of 600 KB. |
-| Programs | Edit the three existing programs' names, descriptions, introductions and estimated lesson durations. The recurring discussion schedule uses its own 30-minute duration in Google Calendar. |
+| Photos | Choose All photos, Hidden or Published under Photo visibility. Each summary shows the photo and its saved status. To restore one, open the row, clear **Hide from the public album** and select **Save photo**. It moves to Published. Hiding removes the entry from the gallery and slideshow. Original bundled files can still be reached at their static URLs.  Upload a photo with title, alternative text, caption, category and sort order. Edit or hide a bundled or uploaded album photo. The browser converts supported input images to JPEG at a maximum dimension of 1500 pixels and a maximum stored size of 600 KB. |
+| Programs | Leave duration blank for variable-length lessons or enter 10–180 minutes.  Edit the three existing programs' names, descriptions, introductions and estimated lesson durations. The recurring discussion schedule uses its own 30-minute duration in Google Calendar. |
 | Email settings | Set up to ten notification recipients and optionally set a Gmail sending address and its app password. A blank sender and password leave the current sender in place. The email worker reads the latest settings at delivery time. Staff cannot retrieve the saved password. |
 | Staff access | Review verified pending applicants. Power Admins and the Owner see the full roster. The Owner can manage elevated access, initiate resets, and restore suspended accounts. |
 

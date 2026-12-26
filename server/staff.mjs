@@ -150,16 +150,41 @@ function photoMetadata(input) {
   const { category, order } = input;
   if (!title || !alt || description === null || !categories.has(category) ||
       !Number.isInteger(order) || order < -9999 || order > 9999 || typeof input.hidden !== 'boolean') return null;
-  return { title, alt, description, category, order, hidden: input.hidden };
+  const { focusX = null, focusY = null } = input;
+  if (![focusX, focusY].every(value => value === null ||
+      Number.isInteger(value) && value >= 0 && value <= 100)) return null;
+  if ((focusX === null) !== (focusY === null)) return null;
+  return { title, alt, description, category, order, hidden: input.hidden, focusX, focusY };
 }
 
-function publicPhoto({ id, src, title, alt, description, category, date, post, order, hidden }) {
-  return { id, src, title, alt, description, category, date, post, order, hidden };
+function publicPhoto({ id, src, title, alt, description, category, date, post, order, hidden, focusX, focusY }) {
+  return { id, src, title, alt, description, category, date, post, order, hidden, focusX, focusY };
+}
+
+async function photoResponse(records, id, staff) {
+  const info = await records.get('photo-info', id);
+  const file = info && (staff || !info.hidden) ? await records.get('photo-data', id) : null;
+  if (!file) return error('Photo not found.', 404);
+  return new Response(Buffer.from(file.image, 'base64'), { headers: {
+    'Content-Type': 'image/jpeg', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, no-store', 'Content-Security-Policy': "default-src 'none'"
+  } });
+}
+
+async function uploadedPhotos(records) {
+  const photos = [];
+  let from = '';
+  // Both stores use an inclusive lower bound. Resume at the first unused ID.
+  while (true) {
+    const page = await records.list('photo-info', { from, limit: 500 });
+    if (page.length < 500) return photos.concat(page);
+    from = page.pop().id;
+    photos.push(...page);
+  }
 }
 
 async function album(records, showHidden) {
   const [custom, overrides] = await Promise.all([
-    records.list('photo-info', { limit: 500 }), records.list('album-overrides', { limit: defaultAlbum.length })
+    uploadedPhotos(records), records.list('album-overrides', { limit: defaultAlbum.length })
   ]);
   const updates = new Map(overrides.map(photo => [photo.id, photo]));
   const original = defaultAlbum.map((photo, index) => {
@@ -204,9 +229,10 @@ async function updateProgram(records, actor, input) {
   const name = clean(input.name, 75);
   const introduction = clean(input.introduction, 600);
   const description = clean(input.description, 260);
-  const duration = Number(input.duration);
-  if (!program || !name || !introduction || !description || !Number.isInteger(duration) || duration < 10 || duration > 180) {
-    return error('Provide a name, description, introduction and a duration between 10 and 180 minutes.');
+  const duration = input.duration === '' ? null : Number(input.duration);
+  if (!program || !name || !introduction || !description ||
+      (duration !== null && (!Number.isInteger(duration) || duration < 10 || duration > 180))) {
+    return error('Provide a name, description and introduction. Optional duration must be 10–180 minutes.');
   }
   await records.change('catalog', program.id, () => ({
     value: { name, description, introduction, duration, updatedBy: actor.email }
@@ -259,14 +285,7 @@ export function createStaffApi(records, key, { secure = false, calendar } = {}) 
     }
     if (method === 'GET' && path === '/api/album') return json({ photos: await album(records, false) });
     const photo = method === 'GET' && photoPath.exec(path);
-    if (photo) {
-      const info = await records.get('photo-info', photo[1]);
-      const file = info && !info.hidden ? await records.get('photo-data', photo[1]) : null;
-      if (!file) return error('Photo not found.', 404);
-      return new Response(Buffer.from(file.image, 'base64'), { headers: {
-        'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'"
-      } });
-    }
+    if (photo) return photoResponse(records, photo[1], false);
     if (method !== 'GET' && (method !== 'POST' || request.headers.get('x-academy-client') !== 'web' ||
         !/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type') ?? ''))) {
       return error('This request is not allowed.', 403);
@@ -305,6 +324,11 @@ export function createStaffApi(records, key, { secure = false, calendar } = {}) 
     if (!actor) return error('Sign in to continue.', 401);
     if (method === 'POST' && path === '/api/staff/sign-out') return json({}, 200, { 'Set-Cookie': await auth.signOut(request) });
     if (method === 'GET' && path === '/api/staff/session') return json(actor);
+    // The same staff roles that manage the album may preview unpublished uploads.
+    if (method === 'GET' && path.startsWith('/api/staff/photos/')) {
+      const preview = photoPath.exec(path.replace('/api/staff/photos/', '/api/photos/'));
+      return preview ? photoResponse(records, preview[1], true) : error('Photo not found.', 404);
+    }
     if (!actor.power && !['enquiries', 'photos', 'programs'].includes(path.slice('/api/staff/'.length))) {
       return error('Power Admin access is required.', 403);
     }
@@ -328,7 +352,17 @@ export function createStaffApi(records, key, { secure = false, calendar } = {}) 
       const days = range(target);
       if (!days) return error('Choose a valid date range.');
       const [current, status] = await Promise.all([slots(records, days, false), calendar?.status(request.url)]);
-      return json({ slots: current, googleCalendar: status ?? { configured: false, connected: false, workingDays: [] } });
+      const result = { slots: current, googleCalendar: status ?? { configured: false, connected: false, workingDays: [] } };
+      if (status?.connected) {
+        try {
+          result.availability = await calendar.publicSlots(days.from, days.through);
+          if (!result.availability) throw new Error('Disconnected');
+        } catch {
+          // Keep saved appointments accessible during a free/busy outage.
+          result.availabilityError = 'Could not check Google Calendar. Try Show slots again.';
+        }
+      }
+      return json(result);
     }
     if (method === 'POST' && path === '/api/staff/slots') {
       return input.action === 'publish' ? publishSlot(records, actor, input) : manageSlot(records, actor, input, calendar);

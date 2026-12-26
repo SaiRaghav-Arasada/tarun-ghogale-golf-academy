@@ -24,7 +24,7 @@ const mime = {
 };
 const revalidate = new Set(['.html', '.js', '.css', '.webmanifest']);
 const videoPath = '/assets/first-tee.mp4';
-const contentPolicy = "default-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
+const contentPolicy = "default-src 'self'; img-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
 
 function videoRange(header, size) {
   const match = /^bytes=(\d*)-(\d*)$/.exec(header ?? '');

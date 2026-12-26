@@ -1,5 +1,15 @@
 # Change log
 
+Staff can select a focus point on upload and edit, preview three crops and publish the chosen framing. The gallery viewer keeps the full image.
+
+Show slots now displays Google availability separately from saved records and reports free/busy failures. Local build and 25 tests passed. Chromium at 1440 px and WebKit at 390 and 320 px switched between a saved slot and an empty day, returned to the original date and displayed a simulated Google opening. Live calendar verification remains pending.
+
+## Admin portal fixes · local verification
+
+- Added hidden photo previews, visibility filters and complete upload listing across storage pages. The homepage now respects the clinic photo’s publication status. Program responses exclude staff edit metadata.
+- Preserved older enquiry pages after saves, added pagination retry, corrected the calendar range after publication, made duration optional and cleared sender fields after saving. Improved expired-session handling, account labels and phone tabs.
+- Local build and 24 automated tests passed. Local Chromium at 1440 px and WebKit at 390 and 320 px covered all six panels with isolated records, including a second-page enquiry, slot blocking and reopening, program edits, recipient changes and hidden upload publication. Production verification is pending.
+
 ## Current workspace release
 
 - Updated the Caddie prompt and English dialogue to suggest a lesson based on coaching needs, handle questions about fees and availability, respect browsing, ask only for missing contact details and allow earlier editable review. Submission still requires the visitor to send the form.

@@ -62,7 +62,6 @@ export function Header({ onEnquire, page }) {
 }
 const heroPhotos = [
   { src: '/assets/hero.webp', alt: 'A golfer finishing a swing above a sunlit fairway' },
-  { src: '/assets/academy-clinic.webp', alt: 'An instructor demonstrates a golf club to a group gathered by the practice area' },
   { src: '/assets/academy-range.webp', alt: 'A practice mat and tripod overlooking the driving range and hills' }
 ];
 const photoInterval = 6500;
@@ -70,13 +69,15 @@ const photoInterval = 6500;
 function HeroPhoto({ photo, background, fade }) {
   const [loaded, setLoaded] = useState(false);
   const style = fade ? (loaded ? ' hero-image-reveal' : ' hero-image-loading') : '';
-  return <img className={'hero-image' + style} src={photo.src}
+  return <img className={'hero-image' + style} src={photo.src} style={photo.focusX == null ? undefined : { objectPosition: photo.focusX + '% ' + photo.focusY + '%' }}
     alt={background ? '' : photo.alt} aria-hidden={background}
     fetchPriority={background || fade ? 'auto' : 'high'} onLoad={() => setLoaded(true)} />;
 }
 
 function HeroCarousel({ albumPhotos, blocked }) {
-  const photos = [...new Map([...heroPhotos, ...albumPhotos].map(photo => [photo.src, photo])).values()];
+  const featured = albumPhotos.find(photo => photo.src === '/assets/academy-clinic.webp');
+  const photos = [...new Map([heroPhotos[0], featured, heroPhotos[1], ...albumPhotos]
+    .filter(Boolean).map(photo => [photo.src, photo])).values()];
   const [slide, setSlide] = useState({ index: 0, previous: null });
   const [playing, setPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [hovered, setHovered] = useState(false);
@@ -171,7 +172,7 @@ export function Coach() {
 const answers = [
   ['Do I need my own clubs?', 'Equipment is included in the beginner program. Wear comfortable clothes and trainers with good grip. If you already play, you can bring your clubs.'],
   ['Can a complete beginner join?', 'Yes. Golf Foundations covers setup, grip and your first swing. Small group lessons are another way to start with a friend.'],
-  ['How long is a lesson?', 'Beginner coaching sessions run for 45 minutes. Ask about available times, range fees and packages when you enquire.'],
+  ['How long is a lesson?', 'Check the Programs page for lesson lengths. Ask about timings, range fees and packages when you enquire.'],
   ['How do I arrange a lesson?', 'Submit a lesson enquiry with your preferred program and contact details. Keep your reference while the academy reviews your request and confirms availability.']
 ];
 export function Visit({ onEnquire }) {

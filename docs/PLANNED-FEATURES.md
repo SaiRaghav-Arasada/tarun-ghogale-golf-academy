@@ -1,5 +1,9 @@
 # Planned work
 
+Pending release verification: compare Show slots with visitor availability for the same dates on the connected calendar using read-only checks.
+
+Pending release: deploy the staff photo preview and dashboard fixes, then verify the public album and unauthenticated preview protection. Use an isolated environment for staff writes.
+
 Follow up on the [responsive UX review](UX-REVIEW.md), particularly floating chat overlap, small link targets, form text and landscape chat space.
 
 The enquiry time picker, direct Google Calendar integration, staff dashboard and staff approval flow are implemented in the workspace. See the [staff and booking specification](STAFF-AND-BOOKING.md) for the current flows and acceptance criteria and the [change log](CHANGELOG.md) for release status.
